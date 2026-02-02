@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niharika - Be My Valentine? 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #f67280 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 100%;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+
+        .heart {
+            font-size: 4em;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        p {
+            font-size: 1.8em;
+            color: rgba(0, 0, 0, 0.7);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 80px;
+        }
+
+        button {
+            font-size: 1.5em;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #yesBtn {
+            background: #ff6b9d;
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.5);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.7);
+        }
+
+        #noBtn {
+            background: white;
+            color: #888;
+            position: absolute;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #noBtn:hover {
+            background: #f5f5f5;
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #f67280 100%);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .celebration.active {
+            display: flex;
+        }
+
+        .celebration h2 {
+            font-size: 4em;
+            color: white;
+            margin-bottom: 30px;
+            animation: bounceIn 1s;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .celebration p {
+            font-size: 2em;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2em;
+            animation: float 4s infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .lyrics-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .lyrics-scroll {
+            position: absolute;
+            bottom: -100%;
+            width: 100%;
+            text-align: center;
+            animation: scrollUp 120s linear infinite;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        @keyframes scrollUp {
+            0% {
+                transform: translateY(100vh);
+            }
+            100% {
+                transform: translateY(-150%);
+            }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 5;
+        }
+
+        .lyric-line {
+            font-size: 1.3em;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 400;
+            margin: 25px 0;
+            line-height: 1.6;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            font-family: 'Noto Sans Telugu', 'Arial', sans-serif;
+        }
+
+        .lyric-line.english {
+            font-size: 1.3em;
+            color: #c06c84;
+            font-style: italic;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="lyrics-container">
+            <div class="lyrics-scroll">
+                <div class="lyric-line">ఓ నిహారిక నిహారిక నువ్వే నా దారిక</div>
+                <div class="lyric-line">నా దారిక నిహారిక నిహారిక నువ్వే నేనిక</div>
+                <div class="lyric-line">ఓ నిహారిక నిహారిక నువ్వే నా కోరిక</div>
+                <div class="lyric-line">నా కోరిక నిహారిక నిహారిక నువ్వయ్యానిక</div>
+                <br>
+                <div class="lyric-line">నువ్వే నువ్వే కావాలి నువ్వే నువ్వే కావాలి</div>
+                <div class="lyric-line">అంటోంది నా ప్రాణమే</div>
+                <div class="lyric-line">నువ్వే నువ్వే రావాలి నువ్వే నువ్వే రావాలి</div>
+                <div class="lyric-line">అంటోంది నా హృదయమే</div>
+                <div class="lyric-line">ఓ నిహారిక నిహారిక నువ్వే నా దారిక</div>
+                <div class="lyric-line">నా దారిక నిహారిక నిహారిక నువ్వే నేనిక</div>
+                <br>
+                <div class="lyric-line">నీపై ఇష్టమెంతుందో అంటే చెప్పలేను</div>
+                <div class="lyric-line">నిన్నే ఇష్టపడ్డానంటానంతే</div>
+                <div class="lyric-line">నాకై ఇన్ని చెయ్యాలని నిన్నేం కోరుకోను</div>
+                <div class="lyric-line">నాతో ఎప్పుడూ ఉంటానంటే చాలంతే</div>
+                <div class="lyric-line">ఓ నిహారిక నిహారిక నువ్వే నా దారిక</div>
+                <div class="lyric-line">నా దారిక నిహారిక నిహారిక నువ్వే నేనిక</div>
+                <br>
+                <div class="lyric-line">రెండు రెప్పలు మూతపడవుగా నువ్వు దగ్గరుంటే</div>
+                <div class="lyric-line">రెండు పెదవులు తెరుచుకోవుగా నువ్వు దూరమైతే</div>
+                <div class="lyric-line">రెండు చేతులు ఊరుకోవుగా నువ్వు పక్కనుంటే</div>
+                <div class="lyric-line">రెండు అడుగులు వెయ్యలేరుగా నువ్వు అందనంటే</div>
+                <div class="lyric-line">ఇద్దరొక్కటయ్యాక ఒక్కచోట ఉన్నాక</div>
+                <div class="lyric-line">రెండు అన్న మాటెందుకో</div>
+                <div class="lyric-line">ఒక్కసారి నా చెంతకొచ్చినావు</div>
+                <div class="lyric-line">నిన్నింక వదులుకోను చెయ్యందుకో</div>
+                <div class="lyric-line">ఓ నిహారిక నిహారిక నువ్వే నా దారిక</div>
+                <div class="lyric-line">నా దారిక నిహారిక నిహారిక నువ్వే నేనిక</div>
+                <br>
+                <div class="lyric-line">నువ్వు ఎంతగా తప్పు చేసినా ఒప్పులాగే ఉంది</div>
+                <div class="lyric-line">నువ్వు ఎంతగా హద్దు దాటినా ముద్దుగానే ఉంది</div>
+                <div class="lyric-line">నువ్వు ఎంతగా తిట్టిపోసినా తియ్యతియ్యగుంది</div>
+                <div class="lyric-line">నువ్వు ఎంతగా బెట్టు చూపినా హాయిగానే ఉంది</div>
+                <br>
+                <div class="lyric-line">జీవితానికివ్వాళే చివరిరోజు అన్నట్టు</div>
+                <div class="lyric-line">మాటలాడుకున్నాముగా</div>
+                <div class="lyric-line">ఎన్ని మాటలౌతున్నా కొత్తమాటలింకెన్నో</div>
+                <div class="lyric-line">గుర్తుకొచ్చెనే వింతగా</div>
+                <div class="lyric-line">ఓ నిహారిక నిహారిక నువ్వే నా దారిక</div>
+                <div class="lyric-line">నా దారిక నిహారిక నిహారిక నువ్వే నేనిక</div>
+                <div class="lyric-line">ఓ నిహారిక నిహారిక నువ్వే నా కోరిక</div>
+                <div class="lyric-line">నా కోరిక నిహారిక నిహారిక నువ్వయ్యానిక</div>
+            </div>
+        </div>
+        
+        <div class="content-wrapper">
+        <h1>Niharika, Will You Be My Valentine?</h1>
+        <div class="heart">💕</div>
+        <p>My dearest Niharika, my future wife,<br>will you make Valentine's Day 2026 special?</p>
+        <div class="buttons">
+            <button id="yesBtn">Yes! 💖</button>
+            <button id="noBtn">No</button>
+        </div>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <h2>🎉 Yay! 🎉</h2>
+        <p>I knew you'd say yes! 💕</p>
+        <div class="heart" style="font-size: 5em;">❤️</div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const celebration = document.getElementById('celebration');
+        const container = document.querySelector('.container');
+
+        // Make "No" button move away when mouse gets close
+        noBtn.addEventListener('mouseover', () => {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Calculate random position within container bounds
+            const maxX = containerRect.width - btnRect.width - 100;
+            const maxY = 100;
+            
+            const randomX = Math.random() * maxX - maxX/2;
+            const randomY = Math.random() * maxY - maxY/2;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+
+        // Make "No" button impossible to click
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            const maxX = containerRect.width - btnRect.width - 100;
+            const maxY = 100;
+            
+            const randomX = Math.random() * maxX - maxX/2;
+            const randomY = Math.random() * maxY - maxY/2;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+
+        // "Yes" button creates celebration
+        yesBtn.addEventListener('click', () => {
+            celebration.classList.add('active');
+            
+            // Create floating hearts
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-hearts';
+                    heart.innerHTML = '💖';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 200);
+            }
+        });
+    </script>
+</body>
+</html>
